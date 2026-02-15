@@ -1,0 +1,102 @@
+{
+  "dashboard": {
+    "id": null,
+    "title": "VPS Monitoring Dashboard",
+    "tags": ["monitoring", "vps"],
+    "timezone": "browser",
+    "panels": [
+      {
+        "id": 1,
+        "title": "VPS Ping Status",
+        "type": "stat",
+        "targets": [
+          {
+            "expr": "probe_success{job=\"ping_vps\"}",
+            "legendFormat": "Ping Success"
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "mappings": [
+              {
+                "options": {
+                  "0": {
+                    "text": "DOWN",
+                    "color": "red"
+                  },
+                  "1": {
+                    "text": "UP",
+                    "color": "green"
+                  }
+                },
+                "type": "value"
+              }
+            ]
+          }
+        },
+        "gridPos": {
+          "h": 8,
+          "w": 12,
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "id": 2,
+        "title": "Website HTTP Status",
+        "type": "stat",
+        "targets": [
+          {
+            "expr": "probe_http_status_code{job=\"http_vps\"}",
+            "legendFormat": "HTTP Status"
+          }
+        ],
+        "gridPos": {
+          "h": 8,
+          "w": 12,
+          "x": 12,
+          "y": 0
+        }
+      },
+      {
+        "id": 3,
+        "title": "Ping Response Time",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "probe_duration_seconds{job=\"ping_vps\"}",
+            "legendFormat": "Ping Time"
+          }
+        ],
+        "gridPos": {
+          "h": 8,
+          "w": 12,
+          "x": 0,
+          "y": 8
+        }
+      },
+      {
+        "id": 4,
+        "title": "Website Response Time",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "probe_duration_seconds{job=\"http_vps\"}",
+            "legendFormat": "HTTP Response Time"
+          }
+        ],
+        "gridPos": {
+          "h": 8,
+          "w": 12,
+          "x": 12,
+          "y": 8
+        }
+      }
+    ],
+    "time": {
+      "from": "now-1h",
+      "to": "now"
+    },
+    "refresh": "30s"
+  }
+}

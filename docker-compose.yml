@@ -1,0 +1,51 @@
+
+
+version: '3.8'
+
+services:
+  
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: prometheus
+    ports:
+      - "9090:9090"  # Web interface for querying metrics
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro  # Mount config file
+      - prometheus_data:/prometheus  # Persistent data storage
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+      - '--web.console.libraries=/etc/prometheus/console_libraries'
+      - '--web.console.templates=/etc/prometheus/consoles'
+      - '--storage.tsdb.retention.time=200h'
+      - '--web.enable-lifecycle'
+
+  # Blackbox Exporter: External monitoring probe
+  # Performs ping and HTTP checks against external targets
+  blackbox:
+    image: prom/blackbox-exporter:latest
+    container_name: blackbox_exporter
+    ports:
+      - "9115:9115"  # Metrics endpoint for Prometheus
+    volumes:
+      - ./blackbox.yml:/etc/blackbox_exporter/config.yml:ro  # Mount config file
+    command:
+      - '--config.file=/etc/blackbox_exporter/config.yml'
+
+  # Grafana: Visualization and dashboard platform
+  # Creates charts and dashboards from Prometheus metrics
+  grafana:
+    image: grafana/grafana:latest
+    container_name: grafana
+    ports:
+      - "3000:3000"  # Web interface for dashboards
+    volumes:
+      - grafana_data:/var/lib/grafana  # Persistent dashboard configs
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin  # Default admin password (change in production)
+    depends_on:
+      - prometheus
+
+volumes:
+  prometheus_data:  # Persistent storage for Prometheus metrics
+  grafana_data:     # Persistent storage for Grafana dashboards

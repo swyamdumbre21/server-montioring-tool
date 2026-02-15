@@ -1,0 +1,35 @@
+# Prometheus Configuration for VPS Monitoring
+# This file defines how Prometheus collects metrics from targets
+
+global:
+  scrape_interval: 15s  # Check targets every 15 seconds
+  evaluation_interval: 15s  # Evaluate rules every 15 seconds
+
+scrape_configs:
+ 
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
+
+ 
+  - job_name: 'blackbox'
+    static_configs:
+      - targets: ['localhost:9115']
+
+
+  - job_name: 'ping_vps'
+    metrics_path: /probe
+    params:
+      module: [icmp]
+      target: ['51.79.x.x']  #  VPS IP for Pterodactyl node
+    static_configs:
+      - targets: ['blackbox:9115']
+
+
+  - job_name: 'http_vps'
+    metrics_path: /probe
+    params:
+      module: [http_get]
+      target: ['https://www.flarelax.com/']  # Your game hosting website URL
+    static_configs:
+      - targets: ['blackbox:9115']

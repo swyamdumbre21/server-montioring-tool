@@ -1,0 +1,18 @@
+
+
+modules:
+
+  icmp:
+    prober: icmp
+    timeout: 5s
+    icmp:
+      preferred_ip_protocol: "ip4"  # Use IPv4 
+
+ 
+  http_get:
+    prober: http
+    timeout: 10s  
+    http:
+      method: GET
+      headers:
+        User-Agent: "Blackbox-Monitor/1.0"  
